@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DJ Up — learn to DJ from zero · Download for Android</title>
 <meta name="description" content="DJ Up: learn to DJ from zero, 10 minutes a day. Lessons, real decks in your pocket, studio, ear training and gigs. Download the Android app.">
@@ -124,7 +125,10 @@ let V = null;
 function showVer() {
   if (!V) return;
   const d = V.date ? new Date(V.date).toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-  document.getElementById('ver').innerHTML = (lang === 'ru' ? 'Версия ' : 'Version ') + V.version + (d ? ' · ' + d : '') + (V.mb ? ' · ' + V.mb + (lang === 'ru' ? ' МБ' : ' MB') : '') + (V.sha256 ? '<br><code>SHA-256 ' + V.sha256 + '</code>' : '');
+  // built with text nodes only: nothing from version.json is ever parsed as HTML
+  const el = document.getElementById('ver'), ver = String(V.version).replace(/[^0-9.]/g, ''), sha = String(V.sha256 || '').replace(/[^0-9a-f]/g, '');
+  el.textContent = (lang === 'ru' ? 'Версия ' : 'Version ') + ver + (d ? ' · ' + d : '') + (V.mb ? ' · ' + Number(V.mb) + (lang === 'ru' ? ' МБ' : ' MB') : '');
+  if (sha) { const c = document.createElement('code'); c.textContent = 'SHA-256 ' + sha; el.append(document.createElement('br'), c); }
 }
 fetch('version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => { if (v && v.code > 0) { V = v; showVer(); } }).catch(() => {});
 apply();
