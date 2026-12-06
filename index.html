@@ -110,7 +110,7 @@ const RU = {
 };
 const EN = {};
 document.querySelectorAll('[data-t]').forEach((e) => { EN[e.dataset.t] = e.innerHTML; });
-let lang = (navigator.language || 'en').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+let lang = new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en'; // English by default, RU via the button or ?lang=ru
 function apply() {
   const T = lang === 'ru' ? RU : EN;
   document.querySelectorAll('[data-t]').forEach((e) => { const v = T[e.dataset.t]; if (v != null) e.innerHTML = v; });
