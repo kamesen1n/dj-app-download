@@ -47,6 +47,7 @@ ol li small{display:block;color:var(--muted);font-size:13.5px}
 .soc a{flex:1;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:700;font-size:14px}
 footer{color:#6d7180;font-size:12px;margin-top:28px;text-align:center}
 .lang{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;font-size:13px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.chk{margin:14px 0 0;font-size:13px;opacity:.85}.chk summary{cursor:pointer;font-weight:600}.chk code{font-size:12px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -85,6 +86,9 @@ footer{color:#6d7180;font-size:12px;margin-top:28px;text-align:center}
     <li data-t="s3" data-html>Tap <b>Install</b>.<small>If Play Protect warns about an unknown app, tap “More details” → “Install anyway”.</small></li>
     <li data-t="s4" data-html>Open DJ Up — no account needed.<small>To update later, just download again from this page: the new version installs over the old one and keeps your progress.</small></li>
   </ol>
+  <details class="chk"><summary data-t="chkT">Check the file (optional)</summary>
+    <p data-t="chk" data-html>The SHA-256 under the button is the file’s fingerprint. On a computer: Windows <code>certutil -hashfile DJ-Up.apk SHA256</code>, Mac <code>shasum -a 256 DJ-Up.apk</code>. If it matches — the file is exactly the one we published. Every update is signed with the same DJ Up key, so Android won’t install a fake over it.</p>
+  </details>
   <p class="note" data-t="soon">DJ Up is coming to Google Play soon. Until then this page always has the latest version.</p>
 
   <div class="soc">
@@ -106,6 +110,8 @@ const RU = {
   s2: 'Открой скачанный файл <b>DJ-Up.apk</b>.<small>Android попросит разрешить установку из этого источника: «Настройки» → включи «Разрешить из этого источника» → назад.</small>',
   s3: 'Нажми <b>Установить</b>.<small>Если Play Защита предупредит о неизвестном приложении — «Подробнее» → «Всё равно установить».</small>',
   s4: 'Открой DJ Up — аккаунт не нужен.<small>Обновить потом: просто скачай снова с этой страницы — новая версия встанет поверх и сохранит прогресс.</small>',
+  chkT: 'Проверить файл (по желанию)',
+  chk: 'SHA-256 под кнопкой — отпечаток файла. На компьютере: Windows <code>certutil -hashfile DJ-Up.apk SHA256</code>, Mac <code>shasum -a 256 DJ-Up.apk</code>. Совпало — файл ровно тот, что мы выложили. Все обновления подписаны одним ключом DJ Up, поэтому подделку Android поверх не поставит.',
   soon: 'Скоро DJ Up будет в Google Play. А пока на этой странице всегда последняя версия.',
   rights: 'Все права защищены.',
 };
