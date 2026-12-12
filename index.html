@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://keihvtzmpautoirphmyg.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DJ Up — learn to DJ from zero · Download for Android</title>
 <meta name="description" content="DJ Up: learn to DJ from zero, 10 minutes a day. Lessons, real decks in your pocket, studio, ear training and gigs. Download the Android app.">
@@ -138,6 +138,31 @@ function showVer() {
 }
 fetch('version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => { if (v && v.code > 0) { V = v; showVer(); } }).catch(() => {});
 apply();
+// Visit stats: page opened / "Download" pressed, so we know how many came from Instagram and how many downloaded.
+// Anonymous: a random id kept in this browser, the source tag (?src=ig), language, time zone and the kind of device. No cookies, no IP or full browser string stored.
+// The key below is Supabase's public (publishable) key: it can only add rows to the stats table, never read them.
+(function () {
+  const URL_ = 'https://keihvtzmpautoirphmyg.supabase.co/rest/v1/events', KEY = 'sb_publishable_0-GeblRJGhvQlI90RRraaA_Vny8L8jf';
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  let id = null;
+  try { id = localStorage.getItem('djup.dl.id'); if (!id) { id = crypto.randomUUID(); localStorage.setItem('djup.dl.id', id); } } catch (e) { try { id = crypto.randomUUID(); } catch (e2) { return; } }
+  const q = new URLSearchParams(location.search), src = (q.get('src') || '').toLowerCase();
+  const ua = navigator.userAgent;
+  const props = {
+    src: /^[a-z0-9_-]{1,16}$/.test(src) ? src : undefined,
+    dev: /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) ? 'ios' : 'desktop',
+    inapp: /Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview|Line\//i.test(ua) ? '1' : undefined,
+    tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone.slice(0, 40); } catch (e) { return undefined; } })(),
+  };
+  const send = (name) => {
+    try {
+      fetch(URL_, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ install_id: id, name, props, lang: (navigator.language || '').slice(0, 8) || null, platform: 'web' }) }).catch(() => {});
+    } catch (e) {}
+  };
+  send('dl_view');
+  document.getElementById('dl').addEventListener('click', () => send('dl_click'));
+})();
 </script>
 </body>
 </html>
