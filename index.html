@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://keihvtzmpautoirphmyg.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DJ Up — learn to DJ from zero · Download for Android</title>
+<title>DJ Up — learn to DJ from zero · Try it in your browser or get the Android app</title>
 <meta name="description" content="DJ Up: learn to DJ from zero, 10 minutes a day. Lessons, real decks in your pocket, studio, ear training and gigs. Download the Android app.">
 <meta property="og:title" content="DJ Up — learn to DJ from zero">
 <meta property="og:description" content="10 minutes a day, decks in your pocket. Download for Android.">
@@ -28,6 +28,10 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.02em}
 .lead b{color:var(--a)}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 20px;border-radius:16px;background:var(--a);color:#0b0d06;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 10px 30px rgba(198,255,61,.25)}
 .btn svg{width:22px;height:22px}
+.btn.alt{margin-top:12px;background:none;color:var(--fg);border:1.5px solid var(--line);box-shadow:none;font-size:16px;padding:14px 18px}
+.tryn{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 0}
+.ios .android{display:none!important}
+.iosn{display:none}.ios .iosn{display:block}
 .ver{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
 .ver code{font-family:ui-monospace,Menlo,monospace;font-size:11px;word-break:break-all}
 .inapp{display:none;margin:0 0 18px;padding:14px 16px;border-radius:14px;background:#2a1f05;border:1px solid #ffc547;color:#ffe3a0;font-size:15px}
@@ -57,13 +61,20 @@ footer{color:#6d7180;font-size:12px;margin-top:28px;text-align:center}
 
   <p class="lead" data-t="lead" data-html>10 minutes a day — <b>decks in your pocket.</b> Short lessons, then you try it right away on real decks. No controller, no experience needed.</p>
 
-  <div class="inapp" id="inapp" data-t="inapp" data-html>You opened this page inside Instagram or TikTok — downloads may not work here. Tap <b>⋯</b> (top right) → <b>Open in browser</b>, then press Download.</div>
+  <div class="inapp android" id="inapp" data-t="inapp" data-html>You opened this page inside Instagram or TikTok — downloads may not work here. Tap <b>⋯</b> (top right) → <b>Open in browser</b>, then press Download.</div>
 
-  <a class="btn" id="dl" href="https://github.com/kamesen1n/dj-app-download/releases/latest/download/DJ-Up.apk">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-    <span data-t="dl">Download for Android</span>
+  <a class="btn" id="try" href="app/">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+    <span data-t="try">Try it now in your browser</span>
   </a>
-  <p class="ver" id="ver"><span data-t="free">Free · Android 7+ · about 9 MB</span></p>
+  <p class="tryn" data-t="tryn">No download · works on Android, iPhone and computer</p>
+  <p class="tryn iosn" data-t="iosn">On iPhone, turn off silent mode (the switch on the side) to hear the music.</p>
+
+  <a class="btn alt android" id="dl" href="https://github.com/kamesen1n/dj-app-download/releases/latest/download/DJ-Up.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+    <span data-t="dl">Download the Android app</span>
+  </a>
+  <p class="ver android" id="ver"><span data-t="free">Free · Android 7+ · about 9 MB</span></p>
 
   <div class="shots">
     <img src="img/path.jpg" alt="Lessons">
@@ -79,14 +90,14 @@ footer{color:#6d7180;font-size:12px;margin-top:28px;text-align:center}
     <div><b data-t="f4">Gigs &amp; crowd</b><span data-t="f4d">From house party to festival</span></div>
   </div>
 
-  <h2 data-t="howT">How to install</h2>
-  <ol>
-    <li data-t="s1" data-html>Tap <b>Download for Android</b>.<small>If Chrome says the file may be harmful, tap “Download anyway” — the app is not from the Play Store yet, that’s why.</small></li>
+  <h2 class="android" data-t="howT">How to install the Android app</h2>
+  <ol class="android">
+    <li data-t="s1" data-html>Tap <b>Download the Android app</b>.<small>If Chrome says the file may be harmful, tap “Download anyway” — the app is not from the Play Store yet, that’s why.</small></li>
     <li data-t="s2" data-html>Open the downloaded file <b>DJ-Up.apk</b>.<small>Android asks to allow installing apps from this source: tap “Settings” → turn on “Allow from this source” → back.</small></li>
     <li data-t="s3" data-html>Tap <b>Install</b>.<small>If Play Protect warns about an unknown app, tap “More details” → “Install anyway”.</small></li>
     <li data-t="s4" data-html>Open DJ Up — no account needed.<small>To update later, just download again from this page: the new version installs over the old one and keeps your progress.</small></li>
   </ol>
-  <details class="chk"><summary data-t="chkT">Check the file (optional)</summary>
+  <details class="chk android"><summary data-t="chkT">Check the file (optional)</summary>
     <p data-t="chk" data-html>The SHA-256 under the button is the file’s fingerprint. On a computer: Windows <code>certutil -hashfile DJ-Up.apk SHA256</code>, Mac <code>shasum -a 256 DJ-Up.apk</code>. If it matches — the file is exactly the one we published. Every update is signed with the same DJ Up key, so Android won’t install a fake over it.</p>
   </details>
   <p class="note" data-t="soon">DJ Up is coming to Google Play soon. Until then this page always has the latest version.</p>
@@ -102,11 +113,13 @@ const RU = {
   tag: 'Научись диджеить с нуля',
   lead: '10 минут в день — <b>пульт в кармане.</b> Короткие уроки, и сразу пробуешь на настоящем пульте. Без контроллера и без опыта.',
   inapp: 'Ты открыл страницу внутри Instagram или TikTok — отсюда файл может не скачаться. Нажми <b>⋯</b> (справа вверху) → <b>Открыть в браузере</b>, потом «Скачать».',
-  dl: 'Скачать для Android', free: 'Бесплатно · Android 7+ · около 9 МБ',
+  try: 'Попробовать сейчас в браузере', tryn: 'Ничего не скачивать · работает на Android, iPhone и компьютере',
+  iosn: 'На iPhone выключи беззвучный режим (переключатель сбоку), чтобы слышать музыку.',
+  dl: 'Скачать приложение для Android', free: 'Бесплатно · Android 7+ · около 9 МБ',
   f1: 'Уроки каждый день', f1d: 'От BPM до первого сета', f2: 'Настоящий пульт', f2d: 'Две деки, микшер, эффекты, пэды, синт',
   f3: 'Студия', f3d: 'Биты и музыка рисунком', f4: 'Гиги и толпа', f4d: 'От вечеринки до фестиваля',
-  howT: 'Как установить',
-  s1: 'Нажми <b>Скачать для Android</b>.<small>Если Chrome пишет, что файл может быть опасен, — «Всё равно скачать»: приложения пока нет в Google Play, поэтому так.</small>',
+  howT: 'Как установить приложение для Android',
+  s1: 'Нажми <b>Скачать приложение для Android</b>.<small>Если Chrome пишет, что файл может быть опасен, — «Всё равно скачать»: приложения пока нет в Google Play, поэтому так.</small>',
   s2: 'Открой скачанный файл <b>DJ-Up.apk</b>.<small>Android попросит разрешить установку из этого источника: «Настройки» → включи «Разрешить из этого источника» → назад.</small>',
   s3: 'Нажми <b>Установить</b>.<small>Если Play Защита предупредит о неизвестном приложении — «Подробнее» → «Всё равно установить».</small>',
   s4: 'Открой DJ Up — аккаунт не нужен.<small>Обновить потом: просто скачай снова с этой страницы — новая версия встанет поверх и сохранит прогресс.</small>',
@@ -125,6 +138,8 @@ function apply() {
   showVer();
 }
 document.getElementById('lang').onclick = () => { lang = lang === 'ru' ? 'en' : 'ru'; apply(); };
+// iPhone / iPad: an APK can't be installed there, so only the browser version is offered
+if (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios');
 // inside Instagram / TikTok / Facebook the in-app browser often can't download files
 if (/Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview|Line\//i.test(navigator.userAgent)) document.getElementById('inapp').classList.add('on');
 let V = null;
@@ -162,6 +177,7 @@ apply();
   };
   send('dl_view');
   document.getElementById('dl').addEventListener('click', () => send('dl_click'));
+  document.getElementById('try').addEventListener('click', () => send('dl_try'));
 })();
 </script>
 </body>
