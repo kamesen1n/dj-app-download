@@ -77,9 +77,9 @@ footer{color:#6d7180;font-size:12px;margin-top:28px;text-align:center}
   <p class="ver android" id="ver"><span data-t="free">Free · Android 7+ · about 9 MB</span></p>
 
   <div class="shots">
-    <img src="img/path.jpg" alt="Lessons">
-    <img src="img/decks.jpg" alt="Decks">
-    <img src="img/studio.jpg" alt="Studio">
+    <img data-shot="path" src="img/path.jpg" alt="Lessons">
+    <img data-shot="decks" src="img/decks.jpg" alt="Decks">
+    <img data-shot="studio" src="img/studio.jpg" alt="Studio">
     <img src="img/club.jpg" alt="Your club">
   </div>
 
@@ -130,11 +130,15 @@ const RU = {
 };
 const EN = {};
 document.querySelectorAll('[data-t]').forEach((e) => { EN[e.dataset.t] = e.innerHTML; });
-let lang = new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en'; // English by default, RU via the button or ?lang=ru
+// ?lang= wins; otherwise the browser's language (Russian browsers saw an English page and English screenshots — round 7)
+const qLang = new URLSearchParams(location.search).get('lang');
+let lang = qLang === 'ru' || qLang === 'en' ? qLang : /^ru\b/i.test(navigator.language || '') ? 'ru' : 'en';
 function apply() {
   const T = lang === 'ru' ? RU : EN;
   document.querySelectorAll('[data-t]').forEach((e) => { const v = T[e.dataset.t]; if (v != null) e.innerHTML = v; });
   document.documentElement.lang = lang; document.getElementById('lang').textContent = lang === 'ru' ? 'EN' : 'RU';
+  // screenshots in the page's language (the club one has almost no text and stays the same)
+  document.querySelectorAll('img[data-shot]').forEach((im) => { im.src = (lang === 'ru' ? 'img/ru/' : 'img/') + im.dataset.shot + '.jpg'; });
   showVer();
 }
 document.getElementById('lang').onclick = () => { lang = lang === 'ru' ? 'en' : 'ru'; apply(); };
