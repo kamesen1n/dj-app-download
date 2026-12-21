@@ -128,7 +128,7 @@ const RU = {
   soon: 'Скоро DJ Up будет в Google Play. А пока на этой странице всегда последняя версия.',
   rights: 'Все права защищены.',
 };
-const EN = {};
+const EN = {}, EN_TITLE = document.title, ALT_EN = [...document.querySelectorAll('.shots img')].map((im) => im.alt), ALT_RU = ['Уроки', 'Пульт', 'Студия', 'Твой клуб'];
 document.querySelectorAll('[data-t]').forEach((e) => { EN[e.dataset.t] = e.innerHTML; });
 // ?lang= wins; otherwise the browser's language (Russian browsers saw an English page and English screenshots — round 7)
 const qLang = new URLSearchParams(location.search).get('lang');
@@ -137,6 +137,9 @@ function apply() {
   const T = lang === 'ru' ? RU : EN;
   document.querySelectorAll('[data-t]').forEach((e) => { const v = T[e.dataset.t]; if (v != null) e.innerHTML = v; });
   document.documentElement.lang = lang; document.getElementById('lang').textContent = lang === 'ru' ? 'EN' : 'RU';
+  // the tab title and the pictures' descriptions in the page's language too (round 8)
+  document.title = lang === 'ru' ? 'DJ Up — диджеинг с нуля · попробуй в браузере или скачай для Android' : EN_TITLE;
+  document.querySelectorAll('.shots img').forEach((im, k) => { im.alt = (lang === 'ru' ? ALT_RU : ALT_EN)[k] || im.alt; });
   // screenshots in the page's language (the club one has almost no text and stays the same)
   document.querySelectorAll('img[data-shot]').forEach((im) => { im.src = (lang === 'ru' ? 'img/ru/' : 'img/') + im.dataset.shot + '.jpg'; });
   showVer();
