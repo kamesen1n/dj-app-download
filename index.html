@@ -80,6 +80,8 @@ footer{color:#6d7180;font-size:12px;margin-top:28px;text-align:center}
     <img data-shot="path" src="img/path.jpg" alt="Lessons">
     <img data-shot="decks" src="img/decks.jpg" alt="Decks">
     <img data-shot="studio" src="img/studio.jpg" alt="Studio">
+    <img src="img/theme-steel.jpg" alt="Steel theme">
+    <img src="img/theme-neon.jpg" alt="Neon theme">
     <img src="img/club.jpg" alt="Your club">
   </div>
 
@@ -128,7 +130,7 @@ const RU = {
   soon: 'Скоро DJ Up будет в Google Play. А пока на этой странице всегда последняя версия.',
   rights: 'Все права защищены.',
 };
-const EN = {}, EN_TITLE = document.title, ALT_EN = [...document.querySelectorAll('.shots img')].map((im) => im.alt), ALT_RU = ['Уроки', 'Пульт', 'Студия', 'Твой клуб'];
+const EN = {}, EN_TITLE = document.title, ALT_EN = [...document.querySelectorAll('.shots img')].map((im) => im.alt), ALT_RU = ['Уроки', 'Пульт', 'Студия', 'Тема «Железо»', 'Тема «Неон»', 'Твой клуб'];
 document.querySelectorAll('[data-t]').forEach((e) => { EN[e.dataset.t] = e.innerHTML; });
 // ?lang= wins; otherwise the browser's language (Russian browsers saw an English page and English screenshots — round 7)
 const qLang = new URLSearchParams(location.search).get('lang');
