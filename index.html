@@ -61,7 +61,7 @@ footer{color:#6d7180;font-size:12px;margin-top:28px;text-align:center}
 
   <p class="lead" data-t="lead" data-html>10 minutes a day — <b>decks in your pocket.</b> Short lessons, then you try it right away on real decks. No controller, no experience needed.</p>
 
-  <div class="inapp android" id="inapp" data-t="inapp" data-html>You opened this page inside Instagram or TikTok — downloads may not work here. Tap <b>⋯</b> (top right) → <b>Open in browser</b>, then press Download.</div>
+  <div class="inapp android" id="inapp" data-t="inapp" data-html>You opened this page inside Instagram — downloads may not work here. Tap <b>⋯</b> (top right) → <b>Open in browser</b>, then press Download.</div>
 
   <a class="btn" id="try" href="app/">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
@@ -106,7 +106,6 @@ footer{color:#6d7180;font-size:12px;margin-top:28px;text-align:center}
 
   <div class="soc">
     <a href="https://www.instagram.com/dj_up_app/">Instagram</a>
-    <a href="https://www.tiktok.com/@dj_up_app">TikTok</a>
   </div>
   <footer>© DJ Up · <span data-t="rights">All rights reserved.</span></footer>
 </main>
@@ -114,7 +113,7 @@ footer{color:#6d7180;font-size:12px;margin-top:28px;text-align:center}
 const RU = {
   tag: 'Научись диджеить с нуля',
   lead: '10 минут в день — <b>пульт в кармане.</b> Короткие уроки, и сразу пробуешь на настоящем пульте. Без контроллера и без опыта.',
-  inapp: 'Ты открыл страницу внутри Instagram или TikTok — отсюда файл может не скачаться. Нажми <b>⋯</b> (справа вверху) → <b>Открыть в браузере</b>, потом «Скачать».',
+  inapp: 'Ты открыл страницу внутри Instagram — отсюда файл может не скачаться. Нажми <b>⋯</b> (справа вверху) → <b>Открыть в браузере</b>, потом «Скачать».',
   try: 'Попробовать сейчас в браузере', tryn: 'Ничего не скачивать · работает на Android, iPhone и компьютере',
   iosn: 'На iPhone выключи беззвучный режим (переключатель сбоку), чтобы слышать музыку.',
   dl: 'Скачать приложение для Android', free: 'Бесплатно · Android 7+ · около 9 МБ',
@@ -149,7 +148,7 @@ function apply() {
 document.getElementById('lang').onclick = () => { lang = lang === 'ru' ? 'en' : 'ru'; apply(); };
 // iPhone / iPad: an APK can't be installed there, so only the browser version is offered
 if (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios');
-// inside Instagram / TikTok / Facebook the in-app browser often can't download files
+// inside Instagram, Facebook and the like, the in-app browser often can't download files
 if (/Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview|Line\//i.test(navigator.userAgent)) document.getElementById('inapp').classList.add('on');
 let V = null;
 function showVer() {

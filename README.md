@@ -8,7 +8,7 @@ Every release here is built automatically from the app's source and signed with 
 
 DJ Up is coming to Google Play soon.
 
-Instagram / TikTok: **@dj_up_app**
+Instagram: **@dj_up_app**
 
 ---
 © DJ Up. All rights reserved. This repository contains only release files; the source code is not public.
