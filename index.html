@@ -77,12 +77,12 @@ footer{color:#6d7180;font-size:12px;margin-top:28px;text-align:center}
   <p class="ver android" id="ver"><span data-t="free">Free · Android 7+ · about 9 MB</span></p>
 
   <div class="shots">
-    <img data-shot="path" src="img/path.jpg" alt="Lessons">
-    <img data-shot="decks" src="img/decks.jpg" alt="Decks">
-    <img data-shot="studio" src="img/studio.jpg" alt="Studio">
-    <img src="img/theme-steel.jpg" alt="Steel theme">
-    <img src="img/theme-neon.jpg" alt="Neon theme">
-    <img src="img/club.jpg" alt="Your club">
+    <img data-shot="path" src="img/path.jpg?v=182" alt="Lessons">
+    <img data-shot="decks" src="img/decks.jpg?v=182" alt="Decks">
+    <img data-shot="studio" src="img/studio.jpg?v=182" alt="Studio">
+    <img src="img/theme-steel.jpg?v=182" alt="Steel theme">
+    <img src="img/theme-neon.jpg?v=182" alt="Neon theme">
+    <img src="img/club.jpg?v=182" alt="Your club">
   </div>
 
   <div class="feat">
@@ -131,9 +131,8 @@ const RU = {
 };
 const EN = {}, EN_TITLE = document.title, ALT_EN = [...document.querySelectorAll('.shots img')].map((im) => im.alt), ALT_RU = ['Уроки', 'Пульт', 'Студия', 'Тема «Железо»', 'Тема «Неон»', 'Твой клуб'];
 document.querySelectorAll('[data-t]').forEach((e) => { EN[e.dataset.t] = e.innerHTML; });
-// ?lang= wins; otherwise the browser's language (Russian browsers saw an English page and English screenshots — round 7)
-const qLang = new URLSearchParams(location.search).get('lang');
-let lang = qLang === 'ru' || qLang === 'en' ? qLang : /^ru\b/i.test(navigator.language || '') ? 'ru' : 'en';
+// Always opens in English (Maks, 30.12). Russian: the button in the corner, or ?lang=ru in the link
+let lang = new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en';
 function apply() {
   const T = lang === 'ru' ? RU : EN;
   document.querySelectorAll('[data-t]').forEach((e) => { const v = T[e.dataset.t]; if (v != null) e.innerHTML = v; });
@@ -142,7 +141,7 @@ function apply() {
   document.title = lang === 'ru' ? 'DJ Up — диджеинг с нуля · попробуй в браузере или скачай для Android' : EN_TITLE;
   document.querySelectorAll('.shots img').forEach((im, k) => { im.alt = (lang === 'ru' ? ALT_RU : ALT_EN)[k] || im.alt; });
   // screenshots in the page's language (the club one has almost no text and stays the same)
-  document.querySelectorAll('img[data-shot]').forEach((im) => { im.src = (lang === 'ru' ? 'img/ru/' : 'img/') + im.dataset.shot + '.jpg'; });
+  document.querySelectorAll('img[data-shot]').forEach((im) => { im.src = (lang === 'ru' ? 'img/ru/' : 'img/') + im.dataset.shot + '.jpg?v=182'; });
   showVer();
 }
 document.getElementById('lang').onclick = () => { lang = lang === 'ru' ? 'en' : 'ru'; apply(); };
